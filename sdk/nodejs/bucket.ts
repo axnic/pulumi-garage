@@ -19,6 +19,16 @@ export class Bucket extends pulumi.CustomResource {
         return new Bucket(name, undefined as any, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Bucket resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("garage:index:Bucket", id, {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'garage:index:Bucket';
 
@@ -101,17 +111,17 @@ export interface BucketArgs {
     /**
      * The bucket's human-readable global alias, e.g. "my-app-data". Buckets can be created without one and addressed only by ID, but an alias is required to use the bucket over the S3 API with most clients. Only a single global alias is supported; local (per-key) aliases and multiple global aliases are not managed by this provider.
      */
-    globalAlias?: pulumi.Input<string>;
+    globalAlias?: pulumi.Input<string | undefined>;
     /**
      * S3 lifecycle rules for the bucket (object expiration, incomplete-multipart-upload cleanup). Requires the provider's S3 API config (s3Endpoint/accessKeyId/secretAccessKey) to be set, and globalAlias to be set on this bucket, since lifecycle rules are managed over the S3 API, which addresses buckets by name rather than by internal ID.
      */
-    lifecycleRules?: pulumi.Input<pulumi.Input<inputs.LifecycleRuleArgsArgs>[]>;
+    lifecycleRules?: pulumi.Input<pulumi.Input<inputs.LifecycleRuleArgsArgs>[] | undefined>;
     /**
      * Storage quotas for the bucket. Omit either field, or the whole block, to leave that limit unset.
      */
-    quotas?: pulumi.Input<inputs.QuotasArgsArgs>;
+    quotas?: pulumi.Input<inputs.QuotasArgsArgs | undefined>;
     /**
      * Static-website hosting configuration for the bucket. Omit to leave website hosting disabled.
      */
-    website?: pulumi.Input<inputs.WebsiteArgsArgs>;
+    website?: pulumi.Input<inputs.WebsiteArgsArgs | undefined>;
 }

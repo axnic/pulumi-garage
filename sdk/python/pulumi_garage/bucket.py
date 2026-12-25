@@ -21,12 +21,13 @@ __all__ = ['BucketArgs', 'Bucket']
 @pulumi.input_type
 class BucketArgs:
     def __init__(__self__, *,
-                 global_alias: Optional[pulumi.Input[_builtins.str]] = None,
-                 lifecycle_rules: Optional[pulumi.Input[Sequence[pulumi.Input['LifecycleRuleArgsArgs']]]] = None,
-                 quotas: Optional[pulumi.Input['QuotasArgsArgs']] = None,
-                 website: Optional[pulumi.Input['WebsiteArgsArgs']] = None):
+                 global_alias: pulumi.Input[Optional[_builtins.str]] = None,
+                 lifecycle_rules: pulumi.Input[Optional[Sequence[pulumi.Input['LifecycleRuleArgsArgs']]]] = None,
+                 quotas: pulumi.Input[Optional['QuotasArgsArgs']] = None,
+                 website: pulumi.Input[Optional['WebsiteArgsArgs']] = None):
         """
         The set of arguments for constructing a Bucket resource.
+
         :param pulumi.Input[_builtins.str] global_alias: The bucket's human-readable global alias, e.g. "my-app-data". Buckets can be created without one and addressed only by ID, but an alias is required to use the bucket over the S3 API with most clients. Only a single global alias is supported; local (per-key) aliases and multiple global aliases are not managed by this provider.
         :param pulumi.Input[Sequence[pulumi.Input['LifecycleRuleArgsArgs']]] lifecycle_rules: S3 lifecycle rules for the bucket (object expiration, incomplete-multipart-upload cleanup). Requires the provider's S3 API config (s3Endpoint/accessKeyId/secretAccessKey) to be set, and globalAlias to be set on this bucket, since lifecycle rules are managed over the S3 API, which addresses buckets by name rather than by internal ID.
         :param pulumi.Input['QuotasArgsArgs'] quotas: Storage quotas for the bucket. Omit either field, or the whole block, to leave that limit unset.
@@ -43,50 +44,50 @@ class BucketArgs:
 
     @_builtins.property
     @pulumi.getter(name="globalAlias")
-    def global_alias(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def global_alias(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The bucket's human-readable global alias, e.g. "my-app-data". Buckets can be created without one and addressed only by ID, but an alias is required to use the bucket over the S3 API with most clients. Only a single global alias is supported; local (per-key) aliases and multiple global aliases are not managed by this provider.
         """
         return pulumi.get(self, "global_alias")
 
     @global_alias.setter
-    def global_alias(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def global_alias(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "global_alias", value)
 
     @_builtins.property
     @pulumi.getter(name="lifecycleRules")
-    def lifecycle_rules(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['LifecycleRuleArgsArgs']]]]:
+    def lifecycle_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['LifecycleRuleArgsArgs']]]]:
         """
         S3 lifecycle rules for the bucket (object expiration, incomplete-multipart-upload cleanup). Requires the provider's S3 API config (s3Endpoint/accessKeyId/secretAccessKey) to be set, and globalAlias to be set on this bucket, since lifecycle rules are managed over the S3 API, which addresses buckets by name rather than by internal ID.
         """
         return pulumi.get(self, "lifecycle_rules")
 
     @lifecycle_rules.setter
-    def lifecycle_rules(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['LifecycleRuleArgsArgs']]]]):
+    def lifecycle_rules(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['LifecycleRuleArgsArgs']]]]):
         pulumi.set(self, "lifecycle_rules", value)
 
     @_builtins.property
     @pulumi.getter
-    def quotas(self) -> Optional[pulumi.Input['QuotasArgsArgs']]:
+    def quotas(self) -> pulumi.Input[Optional['QuotasArgsArgs']]:
         """
         Storage quotas for the bucket. Omit either field, or the whole block, to leave that limit unset.
         """
         return pulumi.get(self, "quotas")
 
     @quotas.setter
-    def quotas(self, value: Optional[pulumi.Input['QuotasArgsArgs']]):
+    def quotas(self, value: pulumi.Input[Optional['QuotasArgsArgs']]):
         pulumi.set(self, "quotas", value)
 
     @_builtins.property
     @pulumi.getter
-    def website(self) -> Optional[pulumi.Input['WebsiteArgsArgs']]:
+    def website(self) -> pulumi.Input[Optional['WebsiteArgsArgs']]:
         """
         Static-website hosting configuration for the bucket. Omit to leave website hosting disabled.
         """
         return pulumi.get(self, "website")
 
     @website.setter
-    def website(self, value: Optional[pulumi.Input['WebsiteArgsArgs']]):
+    def website(self, value: pulumi.Input[Optional['WebsiteArgsArgs']]):
         pulumi.set(self, "website", value)
 
 
@@ -96,19 +97,20 @@ class Bucket(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 global_alias: Optional[pulumi.Input[_builtins.str]] = None,
-                 lifecycle_rules: Optional[pulumi.Input[Sequence[pulumi.Input[Union['LifecycleRuleArgsArgs', 'LifecycleRuleArgsArgsDict']]]]] = None,
-                 quotas: Optional[pulumi.Input[Union['QuotasArgsArgs', 'QuotasArgsArgsDict']]] = None,
-                 website: Optional[pulumi.Input[Union['WebsiteArgsArgs', 'WebsiteArgsArgsDict']]] = None,
+                 global_alias: pulumi.Input[Optional[_builtins.str]] = None,
+                 lifecycle_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LifecycleRuleArgsArgs', 'LifecycleRuleArgsArgsDict', 'outputs.LifecycleRuleArgs']]]]] = None,
+                 quotas: pulumi.Input[Optional[Union['QuotasArgsArgs', 'QuotasArgsArgsDict', 'outputs.QuotasArgs']]] = None,
+                 website: pulumi.Input[Optional[Union['WebsiteArgsArgs', 'WebsiteArgsArgsDict', 'outputs.WebsiteArgs']]] = None,
                  __props__=None):
         """
         Create a Bucket resource with the given unique name, props, and options.
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] global_alias: The bucket's human-readable global alias, e.g. "my-app-data". Buckets can be created without one and addressed only by ID, but an alias is required to use the bucket over the S3 API with most clients. Only a single global alias is supported; local (per-key) aliases and multiple global aliases are not managed by this provider.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['LifecycleRuleArgsArgs', 'LifecycleRuleArgsArgsDict']]]] lifecycle_rules: S3 lifecycle rules for the bucket (object expiration, incomplete-multipart-upload cleanup). Requires the provider's S3 API config (s3Endpoint/accessKeyId/secretAccessKey) to be set, and globalAlias to be set on this bucket, since lifecycle rules are managed over the S3 API, which addresses buckets by name rather than by internal ID.
-        :param pulumi.Input[Union['QuotasArgsArgs', 'QuotasArgsArgsDict']] quotas: Storage quotas for the bucket. Omit either field, or the whole block, to leave that limit unset.
-        :param pulumi.Input[Union['WebsiteArgsArgs', 'WebsiteArgsArgsDict']] website: Static-website hosting configuration for the bucket. Omit to leave website hosting disabled.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['LifecycleRuleArgsArgs', 'LifecycleRuleArgsArgsDict', 'outputs.LifecycleRuleArgs']]]] lifecycle_rules: S3 lifecycle rules for the bucket (object expiration, incomplete-multipart-upload cleanup). Requires the provider's S3 API config (s3Endpoint/accessKeyId/secretAccessKey) to be set, and globalAlias to be set on this bucket, since lifecycle rules are managed over the S3 API, which addresses buckets by name rather than by internal ID.
+        :param pulumi.Input[Union['QuotasArgsArgs', 'QuotasArgsArgsDict', 'outputs.QuotasArgs']] quotas: Storage quotas for the bucket. Omit either field, or the whole block, to leave that limit unset.
+        :param pulumi.Input[Union['WebsiteArgsArgs', 'WebsiteArgsArgsDict', 'outputs.WebsiteArgs']] website: Static-website hosting configuration for the bucket. Omit to leave website hosting disabled.
         """
         ...
     @overload
@@ -118,6 +120,7 @@ class Bucket(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Create a Bucket resource with the given unique name, props, and options.
+
         :param str resource_name: The name of the resource.
         :param BucketArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -133,10 +136,10 @@ class Bucket(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 global_alias: Optional[pulumi.Input[_builtins.str]] = None,
-                 lifecycle_rules: Optional[pulumi.Input[Sequence[pulumi.Input[Union['LifecycleRuleArgsArgs', 'LifecycleRuleArgsArgsDict']]]]] = None,
-                 quotas: Optional[pulumi.Input[Union['QuotasArgsArgs', 'QuotasArgsArgsDict']]] = None,
-                 website: Optional[pulumi.Input[Union['WebsiteArgsArgs', 'WebsiteArgsArgsDict']]] = None,
+                 global_alias: pulumi.Input[Optional[_builtins.str]] = None,
+                 lifecycle_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LifecycleRuleArgsArgs', 'LifecycleRuleArgsArgsDict', 'outputs.LifecycleRuleArgs']]]]] = None,
+                 quotas: pulumi.Input[Optional[Union['QuotasArgsArgs', 'QuotasArgsArgsDict', 'outputs.QuotasArgs']]] = None,
+                 website: pulumi.Input[Optional[Union['WebsiteArgsArgs', 'WebsiteArgsArgsDict', 'outputs.WebsiteArgs']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -183,6 +186,12 @@ class Bucket(pulumi.CustomResource):
         __props__.__dict__["quotas"] = None
         __props__.__dict__["website"] = None
         return Bucket(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        return pulumi.runtime.exists_resource(None, 'garage:index:Bucket', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter
