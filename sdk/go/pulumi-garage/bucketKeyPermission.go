@@ -71,6 +71,12 @@ func (BucketKeyPermissionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*bucketKeyPermissionState)(nil)).Elem()
 }
 
+// BucketKeyPermissionExists checks whether an existing BucketKeyPermission resource with the given ID exists.
+func BucketKeyPermissionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *BucketKeyPermissionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("garage:index:BucketKeyPermission", id, state, "", opts...)
+}
+
 type bucketKeyPermissionArgs struct {
 	// The access key ID of the Key to grant permissions to.
 	AccessKeyId string `pulumi:"accessKeyId"`

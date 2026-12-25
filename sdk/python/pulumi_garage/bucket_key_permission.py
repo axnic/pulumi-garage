@@ -26,6 +26,7 @@ class BucketKeyPermissionArgs:
                  permissions: pulumi.Input['PermissionsArgsArgs']):
         """
         The set of arguments for constructing a BucketKeyPermission resource.
+
         :param pulumi.Input[_builtins.str] access_key_id: The access key ID of the Key to grant permissions to.
         :param pulumi.Input[_builtins.str] bucket_id: The ID of the Bucket to grant permissions on.
         :param pulumi.Input['PermissionsArgsArgs'] permissions: The read/write/owner permissions to grant.
@@ -77,17 +78,18 @@ class BucketKeyPermission(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 access_key_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 bucket_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 permissions: Optional[pulumi.Input[Union['PermissionsArgsArgs', 'PermissionsArgsArgsDict']]] = None,
+                 access_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 bucket_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 permissions: pulumi.Input[Optional[Union['PermissionsArgsArgs', 'PermissionsArgsArgsDict', 'outputs.PermissionsArgs']]] = None,
                  __props__=None):
         """
         Create a BucketKeyPermission resource with the given unique name, props, and options.
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] access_key_id: The access key ID of the Key to grant permissions to.
         :param pulumi.Input[_builtins.str] bucket_id: The ID of the Bucket to grant permissions on.
-        :param pulumi.Input[Union['PermissionsArgsArgs', 'PermissionsArgsArgsDict']] permissions: The read/write/owner permissions to grant.
+        :param pulumi.Input[Union['PermissionsArgsArgs', 'PermissionsArgsArgsDict', 'outputs.PermissionsArgs']] permissions: The read/write/owner permissions to grant.
         """
         ...
     @overload
@@ -97,6 +99,7 @@ class BucketKeyPermission(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Create a BucketKeyPermission resource with the given unique name, props, and options.
+
         :param str resource_name: The name of the resource.
         :param BucketKeyPermissionArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -112,9 +115,9 @@ class BucketKeyPermission(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 access_key_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 bucket_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 permissions: Optional[pulumi.Input[Union['PermissionsArgsArgs', 'PermissionsArgsArgsDict']]] = None,
+                 access_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 bucket_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 permissions: pulumi.Input[Optional[Union['PermissionsArgsArgs', 'PermissionsArgsArgsDict', 'outputs.PermissionsArgs']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -159,6 +162,12 @@ class BucketKeyPermission(pulumi.CustomResource):
         __props__.__dict__["bucket_id"] = None
         __props__.__dict__["permissions"] = None
         return BucketKeyPermission(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        return pulumi.runtime.exists_resource(None, 'garage:index:BucketKeyPermission', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="accessKeyId")

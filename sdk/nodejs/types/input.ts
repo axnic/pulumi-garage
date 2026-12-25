@@ -9,7 +9,7 @@ export interface LifecycleRuleArgsArgs {
     /**
      * Abort incomplete multipart uploads this many days after they were initiated. Omit to not clean these up automatically.
      */
-    abortIncompleteMultipartUploadDays?: pulumi.Input<number>;
+    abortIncompleteMultipartUploadDays?: pulumi.Input<number | undefined>;
     /**
      * Whether this rule is active.
      */
@@ -17,7 +17,7 @@ export interface LifecycleRuleArgsArgs {
     /**
      * Delete objects this many days after creation. Omit to not expire objects by age.
      */
-    expirationDays?: pulumi.Input<number>;
+    expirationDays?: pulumi.Input<number | undefined>;
     /**
      * A unique identifier for this rule within the bucket.
      */
@@ -25,40 +25,40 @@ export interface LifecycleRuleArgsArgs {
     /**
      * Only objects whose key starts with this prefix are affected. Omit to match every object in the bucket.
      */
-    prefix?: pulumi.Input<string>;
+    prefix?: pulumi.Input<string | undefined>;
 }
 
 export interface PermissionsArgsArgs {
     /**
      * Whether the key has owner rights on the bucket (manage bucket-level settings such as its website configuration or quotas via the S3 API).
      */
-    owner?: pulumi.Input<boolean>;
+    owner?: pulumi.Input<boolean | undefined>;
     /**
      * Whether the key can read objects (GetObject, ListObjects, ...) from the bucket.
      */
-    read?: pulumi.Input<boolean>;
+    read?: pulumi.Input<boolean | undefined>;
     /**
      * Whether the key can write objects (PutObject, DeleteObject, ...) to the bucket.
      */
-    write?: pulumi.Input<boolean>;
+    write?: pulumi.Input<boolean | undefined>;
 }
 
 export interface QuotasArgsArgs {
     /**
      * The maximum number of objects the bucket may hold. Unset means no limit.
      */
-    maxObjects?: pulumi.Input<number>;
+    maxObjects?: pulumi.Input<number | undefined>;
     /**
      * The maximum total size, in bytes, the bucket may hold. Unset means no limit.
      */
-    maxSize?: pulumi.Input<number>;
+    maxSize?: pulumi.Input<number | undefined>;
 }
 
 export interface WebsiteArgsArgs {
     /**
      * The document served for requests that don't match an existing object. Defaults to Garage's built-in error page if unset.
      */
-    errorDocument?: pulumi.Input<string>;
+    errorDocument?: pulumi.Input<string | undefined>;
     /**
      * The document served for requests to the bucket root or any "directory".
      */
